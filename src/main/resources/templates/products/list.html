@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>商品一覧</title>
+</head>
+<body>
+
+    <h1>商品一覧</h1>
+
+    <div th:each="product : ${products}">
+        <h2 th:text="${product.name}">商品名</h2>
+        <p th:text="${product.description}">商品説明</p>
+        <p>
+            価格：
+            <span th:text="${product.price}">0</span>円
+        </p>
+        <p>
+            在庫：
+            <span th:text="${product.stock}">0</span>
+        </p>
+
+        <a th:href="@{/products/{id}(id=${product.id})}">
+            詳細を見る
+        </a>
+
+        <hr>
+    </div>
+
+</body>
+</html>

@@ -29,6 +29,7 @@ public class SecurityConfig {
             )
             .formLogin(form -> form
                 .loginPage("/login")
+                .usernameParameter("username")
                 .passwordParameter("password")
                 .defaultSuccessUrl("/products", true)
                 .permitAll()

@@ -16,15 +16,15 @@ public class CustomUserDetailsService implements UserDetailsService {
     }
 
     @Override
-    public UserDetails loadUserByUsername(String email)
+    public UserDetails loadUserByUsername(String username)
             throws UsernameNotFoundException {
 
-        Customer customer = customerRepository.findByEmail(email)
+        Customer customer = customerRepository.findByUsername(username)
                 .orElseThrow(() -> new UsernameNotFoundException(
-                        "顧客が見つかりません: " + email));
+                        "顧客が見つかりません: " + username));
 
         return User.builder()
-                .username(customer.getEmail())
+                .username(customer.getUsername())
                 .password(customer.getPassword())
                 .roles("USER")
                 .build();
